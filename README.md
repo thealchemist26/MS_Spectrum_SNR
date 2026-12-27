@@ -1,5 +1,18 @@
-# MS_Spectrum_SNR
-======================
+# MS_Spectrum_SNR v1.1
+
+## What's new in v1.1
+
+* **The window size is now in Da**, as labelled. v1.0 used it as a number of data points, so the noise could include the sides of the peak and did not match the shaded region. SNR values will differ from v1.0, so please recalculate earlier results.
+* CSV files with a header row now load correctly.
+* Debug messages are no longer printed.
+* Added `requirements.txt` and tests.
+
+## Version history
+
+| Version | File | Changes |
+| --- | --- | --- |
+| v1.1 | `SNRatio_MassSpec.ipynb` | Fixes listed above |
+| v1.0 | [`older_versions/SNRatio_MassSpec_v1.0.ipynb`](older_versions/SNRatio_MassSpec_v1.0.ipynb) | First version |
 
 A graphical application for analyzing mass spectral data and calculating Signal-to-Noise Ratio (SNR).
 
@@ -20,7 +33,7 @@ The MS_Spectrum_SNR provides an intuitive interface for loading and analyzing ma
 ------------
 
 ```bash
-pip install numpy pandas matplotlib scipy
+pip install -r requirements.txt notebook
 ```
 
 ## Features
@@ -46,20 +59,17 @@ pip install numpy pandas matplotlib scipy
 
 ### Basic Usage
 
-```python
-import tkinter as tk
-from mass_spectrum_analyzer import MassSpectrumAnalyzer
+Open the notebook and run its first cell:
 
-root = tk.Tk()
-app = MassSpectrumAnalyzer(root)
-root.mainloop()
+```bash
+jupyter notebook SNRatio_MassSpec.ipynb
 ```
 
 ### Example Workflow
 
 1. Load CSV file containing mass spectral data
 2. Enter target m/z value
-3. Set window size (default: 50 Da)
+3. Set window size (default: 50 Da). Points further than this from the peak count as noise, so use a smaller value for a narrow m/z range
 4. Click "Calculate SNR"
 5. View results in the visualization window
 
@@ -75,6 +85,8 @@ SNR = Signal Height / Noise Standard Deviation
 Where:
 - Signal Height: Intensity at the target m/z value
 - Noise Standard Deviation: Standard deviation of intensities outside the specified window
+
+The signal height includes any background under the peak, and other peaks outside the window raise the noise value.
 
 ### Implementation Notes
 
